@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA SA Lite Android — Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060d;
+    --panel:#0b0e1c;
+    --line:#1c2340;
+    --cyan:#00f0ff;
+    --purple:#a855f7;
+    --text:#d6e2ff;
+    --dim:#7d8bb5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 10% -10%,rgba(168,85,247,.22),transparent 60%),
+      radial-gradient(800px 500px at 100% 0%,rgba(0,240,255,.16),transparent 60%),
+      linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px) 0 0/44px 44px,
+      linear-gradient(90deg,rgba(0,240,255,.05) 1px,transparent 1px) 0 0/44px 44px;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:40px 18px 60px}
+
+  header{text-align:center;margin-bottom:38px}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--cyan);color:var(--cyan);
+    padding:4px 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+    background:rgba(0,240,255,.06);
+  }
+  .tag svg{width:14px;height:14px}
+  h1{
+    font-family:'Orbitron',sans-serif;font-weight:900;
+    font-size:clamp(28px,7vw,54px);line-height:1.1;margin:18px 0 8px;
+    background:linear-gradient(90deg,var(--cyan),var(--purple));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 18px rgba(0,240,255,.35));
+  }
+  .sub{color:var(--dim);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+
+  section{margin-top:34px}
+  .sec-title{
+    display:flex;align-items:center;gap:12px;
+    font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;
+    letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;color:#fff;
+  }
+  .sec-title svg{width:22px;height:22px;flex:none}
+  .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .num{color:var(--cyan)}
+
+  .grid{display:grid;gap:14px}
+
+  .card{
+    position:relative;display:flex;align-items:center;gap:16px;
+    background:linear-gradient(180deg,rgba(18,24,50,.85),rgba(9,12,26,.9));
+    border:1px solid var(--line);padding:16px 18px;
+    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+    transition:border-color .2s,transform .2s,box-shadow .2s;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(var(--cyan),var(--purple));
+    opacity:.7;transition:opacity .2s;
+  }
+  .card:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 8px 30px -10px rgba(0,240,255,.45)}
+  .card:hover::before{opacity:1}
+  .ico{
+    flex:none;width:48px;height:48px;display:grid;place-items:center;
+    border:1px solid var(--line);background:rgba(0,240,255,.05);
+  }
+  .ico svg{width:26px;height:26px;stroke:var(--cyan)}
+  .data .ico svg{stroke:var(--purple)}
+  .data .ico{background:rgba(168,85,247,.07)}
+  .info{flex:1;min-width:0}
+  .info h3{
+    font-family:'Orbitron',sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:.06em;color:#fff;
+  }
+  .info p{color:var(--dim);font-size:12px;margin-top:2px}
+  .actions{display:flex;gap:8px;flex:none}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    font-family:'Orbitron',sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;text-decoration:none;
+    padding:10px 16px;border:1px solid var(--cyan);color:#04070f;
+    background:var(--cyan);
+    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+    transition:filter .2s,background .2s,color .2s;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn:hover{filter:brightness(1.15) drop-shadow(0 0 8px var(--cyan))}
+  .data .btn{background:var(--purple);border-color:var(--purple);color:#fff}
+  .data .btn:hover{filter:brightness(1.15) drop-shadow(0 0 8px var(--purple))}
+  .copy{
+    width:40px;height:40px;display:grid;place-items:center;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--dim);
+    transition:color .2s,border-color .2s;
+  }
+  .copy svg{width:16px;height:16px}
+  .copy:hover{color:var(--cyan);border-color:var(--cyan)}
+  .copy.ok{color:#2dffa0;border-color:#2dffa0}
+
+  .note{
+    margin-top:40px;padding:18px 20px;
+    border:1px solid rgba(168,85,247,.5);
+    background:rgba(168,85,247,.06);
+  }
+  .note h4{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--purple);margin-bottom:10px;
+  }
+  .note h4 svg{width:20px;height:20px}
+  .note ul{list-style:none;display:grid;gap:6px}
+  .note li{position:relative;padding-left:20px;color:var(--text)}
+  .note li::before{content:">";position:absolute;left:0;color:var(--cyan);font-weight:600}
+
+  footer{margin-top:36px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  footer b{color:var(--cyan);font-weight:600}
+
+  /* verification gate */
+  .gate{
+    border:1px solid var(--cyan);
+    background:linear-gradient(180deg,rgba(0,240,255,.07),rgba(168,85,247,.05));
+    padding:22px 20px;
+    clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+    box-shadow:0 0 40px -18px var(--cyan);
+  }
+  .gate h2{
+    display:flex;align-items:center;gap:12px;
+    font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;
+    letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:6px;
+  }
+  .gate h2 svg{width:22px;height:22px;stroke:var(--cyan)}
+  .gate > p{color:var(--dim);font-size:12px;margin-bottom:18px}
+  .steps{display:grid;gap:12px}
+  .step{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    border:1px solid var(--line);background:rgba(9,12,26,.8);padding:14px 16px;
+    transition:border-color .2s;
+  }
+  .step .sico{
+    flex:none;width:42px;height:42px;display:grid;place-items:center;
+    border:1px solid var(--line);
+  }
+  .step .sico svg{width:22px;height:22px;stroke:var(--cyan)}
+  .step .stext{flex:1;min-width:140px}
+  .step .stext b{
+    display:block;font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:.08em;color:#fff;
+  }
+  .step .stext span{color:var(--dim);font-size:12px}
+  .step .state{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .step .state svg{width:14px;height:14px}
+  .step.done{border-color:#2dffa0}
+  .step.done .sico svg,.step.done .state{stroke:#2dffa0;color:#2dffa0}
+  .step.done .btn{background:transparent;color:var(--dim);border-color:var(--line);filter:none}
+  .btn.alt{background:var(--purple);border-color:var(--purple);color:#fff}
+  .unlock{
+    margin-top:16px;width:100%;justify-content:center;padding:14px 16px;font-size:13px;
+    clip-path:none;
+  }
+  .unlock[disabled]{
+    background:transparent;color:var(--dim);border-color:var(--line);cursor:not-allowed;filter:none;
+  }
+  .hint{margin-top:10px;text-align:center;color:var(--dim);font-size:11px;letter-spacing:.08em;min-height:18px}
+  #content{transition:opacity .4s,filter .4s}
+  #content.locked{display:none}
+  #content.reveal{animation:rise .5s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .gate.gone{display:none}
+
+  @media (max-width:640px){
+    .card{flex-wrap:wrap}
+    .actions{width:100%}
+    .btn{flex:1;justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+      Android Edition
+    </span>
+    <h1>GTA SA LITE<br>ANDROID</h1>
+    <div class="sub">Grand Theft Auto: San Andreas // Download Center</div>
+  </header>
+
+  <div class="gate" id="gate">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      Verifikasi dulu
+    </h2>
+    <p>Selesaikan 2 langkah di bawah untuk membuka link download.</p>
+
+    <div class="steps">
+      <div class="step" id="step-sub">
+        <div class="sico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5-4.5-2.5z"/></svg>
+        </div>
+        <div class="stext"><b>1. Subscribe YouTube</b><span>Buka channel lalu tekan Subscribe</span></div>
+        <span class="state" id="state-sub"></span>
+        <a class="btn" id="btn-sub" href="https://www.youtube.com/@Rhf-c5" target="_blank" rel="noopener noreferrer">Buka channel</a>
+      </div>
+
+      <div class="step" id="step-like">
+        <div class="sico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zM7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg>
+        </div>
+        <div class="stext"><b>2. Like video</b><span>Buka video lalu tekan Like</span></div>
+        <span class="state" id="state-like"></span>
+        <a class="btn alt" id="btn-like" href="https://youtu.be/Z_KO1VZ8FJQ?si=_EJ_zU_Hs4hIKQkW" target="_blank" rel="noopener noreferrer">Buka video</a>
+      </div>
+    </div>
+
+    <button class="btn unlock" id="unlock" type="button" disabled>Buka link download</button>
+    <div class="hint" id="hint">Selesaikan kedua langkah dulu.</div>
+  </div>
+
+  <div id="content" class="locked">
+
+  <section>
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+      <span><span class="num">01</span> // Pilih APK sesuai versi Android</span>
+    </div>
+    <div class="grid" id="apk"></div>
+  </section>
+
+  <section>
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+      <span><span class="num">02</span> // Data GTA SA Lite, pilih sesuai GPU</span>
+    </div>
+    <div class="grid" id="data"></div>
+  </section>
+
+  <div class="note">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+      Penting
+    </h4>
+    <ul>
+      <li>Pilih APK sesuai versi Android perangkat.</li>
+      <li>Pilih DATA sesuai jenis GPU perangkat.</li>
+      <li>Pastikan file APK dan DATA sudah sesuai sebelum instalasi.</li>
+    </ul>
+  </div>
+
+  </div>
+
+  <footer>Selamat bermain GTA San Andreas Lite! <b>//</b> Have fun</footer>
+</div>
+
+<script>
+  const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>';
+  const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+  const ICON_APK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8z"/><path d="M8 4 6.5 2M16 4l1.5-2"/><circle cx="9.5" cy="10" r=".6"/><circle cx="14.5" cy="10" r=".6"/></svg>';
+  const ICON_GPU = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8.5" y="8.5" width="7" height="7"/><path d="M8 1v3M16 1v3M8 20v3M16 20v3M1 8h3M1 16h3M20 8h3M20 16h3"/></svg>';
+
+  const APK = [
+    { title: "APK GTA SA Lite", sub: "Android 14+",
+      url: "https://www.mediafire.com/file/al2j56403llxxer/APK_GTA_SA_LITE_ANDROID_14%252B.zip/file" },
+    { title: "APK GTA SA Lite", sub: "Android 7+, 10+",
+      url: "https://www.mediafire.com/file/q1ygvej5rj2ceec/APK_GTA_SA_LITE_ANDROID_7%252B%252C_10%252B.zip/file" },
+    { title: "APK GTA SA Lite", sub: "Android 4+",
+      url: "https://www.mediafire.com/file/3oa95ibzfa1ruwj/APK_GTA_SA_LITE_ANDROID_4%252B.zip/file" }
+  ];
+
+  const DATA = [
+    { title: "GPU MALI", sub: "Data GTA SA Lite (.7z)",
+      url: "https://www.mediafire.com/file/ni4ptdizzbd1cm9/DATA_GTA_SA_LITE_GPU_MALI.7z/file" },
+    { title: "GPU ADRENO", sub: "Data GTA SA Lite (.7z)",
+      url: "https://www.mediafire.com/file/3w5txdg8167j1yq/DATA_GTA_SA_LITE_GPU_ADRENO.7z/file" },
+    { title: "GPU POWER VR", sub: "Data GTA SA Lite (.7z)",
+      url: "https://www.mediafire.com/file/de1x38b8oofqu5t/DATA_GTA_SA_LITE_GPU_POWER_VR.7z/file" }
+  ];
+
+  function render(list, mountId, icon, cls){
+    const mount = document.getElementById(mountId);
+    list.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'card ' + cls;
+      el.innerHTML =
+        '<div class="ico">' + icon + '</div>' +
+        '<div class="info"><h3></h3><p></p></div>' +
+        '<div class="actions">' +
+          '<button class="copy" type="button" aria-label="Salin link">' + ICON_COPY + '</button>' +
+          '<a class="btn" target="_blank" rel="noopener noreferrer">' + ICON_DL + 'Download</a>' +
+        '</div>';
+      el.querySelector('h3').textContent = item.title;
+      el.querySelector('p').textContent = item.sub;
+      el.querySelector('a.btn').href = item.url;
+      const copyBtn = el.querySelector('.copy');
+      copyBtn.addEventListener('click', async () => {
+        try{
+          await navigator.clipboard.writeText(item.url);
+        }catch(e){
+          const t = document.createElement('textarea');
+          t.value = item.url; document.body.appendChild(t); t.select();
+          try{ document.execCommand('copy'); }catch(_){}
+          t.remove();
+        }
+        copyBtn.classList.add('ok'); copyBtn.innerHTML = ICON_OK;
+        setTimeout(() => { copyBtn.classList.remove('ok'); copyBtn.innerHTML = ICON_COPY; }, 1400);
+      });
+      mount.appendChild(el);
+    });
+  }
+  render(APK, 'apk', ICON_APK, 'apk');
+  render(DATA, 'data', ICON_GPU, 'data');
+
+  /* verification gate: honor system, YouTube can't be checked from a static page */
+  (function(){
+    const KEY = 'gtasa_lite_verified';
+    const WAIT = 8; // seconds the visitor must spend after opening each link
+    const gate = document.getElementById('gate');
+    const content = document.getElementById('content');
+    const unlock = document.getElementById('unlock');
+    const hint = document.getElementById('hint');
+    const steps = {
+      sub:  { btn: document.getElementById('btn-sub'),  box: document.getElementById('step-sub'),  state: document.getElementById('state-sub'),  opened: 0, done: false },
+      like: { btn: document.getElementById('btn-like'), box: document.getElementById('step-like'), state: document.getElementById('state-like'), opened: 0, done: false }
+    };
+    const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+
+    function store(get, val){
+      try{ return get ? localStorage.getItem(KEY) : localStorage.setItem(KEY, val); }catch(e){ return null; }
+    }
+    function open(){
+      gate.classList.add('gone');
+      content.classList.remove('locked');
+      content.classList.add('reveal');
+    }
+    if (store(true) === '1'){ open(); return; }
+
+    function refresh(){
+      const all = steps.sub.done && steps.like.done;
+      unlock.disabled = !all;
+      if (!all){
+        hint.textContent = (steps.sub.opened || steps.like.opened)
+          ? 'Selesaikan langkah di YouTube, lalu kembali ke halaman ini.'
+          : 'Selesaikan kedua langkah dulu.';
+      } else {
+        hint.textContent = 'Verifikasi selesai.';
+      }
+    }
+
+    function arm(key){
+      const s = steps[key];
+      s.btn.addEventListener('click', () => {
+        if (s.done || s.opened) return;
+        s.opened = Date.now();
+        setTimeout(() => {
+          s.done = true;
+          s.box.classList.add('done');
+          s.state.innerHTML = CHECK + 'Selesai';
+          refresh();
+        }, WAIT * 1000);
+        refresh();
+      });
+    }
+    arm('sub'); arm('like');
+    refresh();
+
+    unlock.addEventListener('click', () => {
+      if (unlock.disabled) return;
+      store(false, '1');
+      open();
+      content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+</script>
+</body>
+</html>
